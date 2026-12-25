@@ -8,3 +8,49 @@
 FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 EXPOSE 80
+
+
+Open Docker Desktop and ensure that the Docker Engine is running.
+mkdir docker-publish-demo
+cd docker-publish-demo
+gedit index.html
+-----
+<html>
+<body>
+ <h1>Hello From DSCE</h1>
+ <p>Docker Image Published Successfully!</p>
+</body>
+</html>
+-------
+gedit Dockerfile
+------
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+-------
+-------
+ Step 5: Create a Docker Hub repository
+1. Open https://hub.docker.com.
+2. Create an account or log in.
+3. Click Create repository.
+4. Enter the repository name dsce-app.
+5. Select Public and click Create.
+-------
+docker --version
+docker login
+cd Desktop\folder name
+dir
+docker build -t munagalaram/dsce-app:latest .
+docker images
+docker push munagalaram/dsce-app:latest
+
+docker pull munagalaram/dsce-app:latest
+docker run -d -p 8081:80 munagalaram/dsce-app:latest
+docker ps
+
+http://localhost:8081
+
+
+Expected Output=
+Hello From DSCE
+Docker Image Published Successfully!
