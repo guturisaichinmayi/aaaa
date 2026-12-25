@@ -8,3 +8,39 @@
 docker build -t dsce-app .
 docker images
 docker run -d -p 8080:80 --name dsce-container dsce-app
+
+Open Docker Desktop and ensure that the Docker Engine is running.
+mkdir docker-demo
+cd docker-demo
+gedit index.html
+------
+<html>
+<body>
+    <h1>Hello From DSCE</h1>
+    <p>Welcome to Docker Deployment</p>
+</body>
+</html>
+------
+gedit Dockerfile
+------
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+-------
+docker --version
+docker build -t dsce-app .
+docker images
+docker run -d -p 8080:80 --name dsce-container dsce-app
+========================================================
+http://localhost:8080/
+
+docker ps
+docker stop dsce-container
+docker rm dsce-container
+ =======
+
+
+
+to open folder and to check filenames
+cd Desktop\exam55(folder name)
+dir
