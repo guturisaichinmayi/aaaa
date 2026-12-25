@@ -1,0 +1,10 @@
+<html>
+<body>
+ <h1>Hello From DSCE</h1>
+ <p>Docker Image Published Successfully!</p>
+</body>
+</html>
+
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
