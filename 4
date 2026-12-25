@@ -1,0 +1,37 @@
+add readme and create repository
+
+<html>
+<body>
+  <h1>Hello DevOps!</h1>
+  <p>Trivy Security Testing</p>
+</body>
+</html>
+
+-------.
+yaml: .github/workflows/trivy.yml
+====
+on: [push]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          format: json
+          output: trivy-report.json
+      - run: cat trivy-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Security-Report
+          path: trivy-report.json
+
+           Step 4: Run & Download the Security Report
+
+1. Open the **Actions** tab at the top of your repository.
+2. Click **Trivy Security Scan** → click the latest workflow run.
+3. Wait ~40 seconds until all 3 jobs (`checkout`, `scan`, `report`) turn green.
+4. Scroll down to the **Artifacts** section on the **Summary** page and click **Security-Report** to download the ZIP.
+5. Extract the ZIP file and open **`trivy-report.json`** to view the scan output.
