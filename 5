@@ -1,0 +1,10 @@
+<html>
+<body>
+    <h1>Hello From DSCE</h1>
+    <p>Welcome to Docker Deployment</p>
+</body>
+</html>
+
+docker build -t dsce-app .
+docker images
+docker run -d -p 8080:80 --name dsce-container dsce-app
