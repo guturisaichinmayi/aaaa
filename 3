@@ -1,0 +1,50 @@
+create new repo
+click creating a new file
+name as index.html
+===
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Hello, GitHub Actions!</h1>
+  <p>Deployed automatically using GitHub Actions.</p>
+</body>
+</html>
+====
+go to setting,pages,in source choose github actions
+add file and name as 
+.github/workflows/deploy.yml
+===
+on:
+  push:
+    branches: [main]
+
+permissions:
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+======
+copy https url
+====
+in termial:
+git clone (copied url)
+cd (repository name)
+git add .
+git commit -m "Add GitHub Actions deployment workflow"
+git push origin main
+=====
+go to actions 
+click setup a workflow yourself
+commit changes
+got to actions,click create main.yml,shld show success,refresh page and click deploy link
+
